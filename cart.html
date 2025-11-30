@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang - Bite'ry</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo Bite'ry.png" alt="Bite'ry Logo" class="logo-img">
+                <span class="logo-text">Bite'ry</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="shop.html">Toko</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="cart.html" class="active">
+                    🛒 Keranjang <span class="cart-count">0</span>
+                </a></li>
+                <li><button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cart Page -->
+    <div class="container">
+        <h1 class="page-title">Keranjang Belanja</h1>
+        
+        <div class="cart-content">
+            <div id="cartItems" class="cart-items">
+                <!-- Akan diisi dengan JavaScript -->
+            </div>
+            
+            <div class="cart-summary">
+                <h3>Ringkasan Pesanan</h3>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Ongkos Kirim:</span>
+                    <span id="shipping">Rp 5.000</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">Rp 0</span>
+                </div>
+                <button class="checkout-btn" onclick="goToCheckout()">Lanjut ke Pembayaran</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bite'ry. Semua Hak Cipta Dilindungi.</p>
+            <p>Hubungi Admin: <a href="https://wa.me/6285954093522">085954093522 (WhatsApp)</a></p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="cart.js"></script>
+    <script src="theme.js"></script>
+    <script src="cart-page.js"></script>
+</body>
+</html>

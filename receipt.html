@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struk Pemesanan - Bite'ry</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .receipt-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border: 2px solid #333;
+            font-family: 'Courier New', monospace;
+            border-radius: 0;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body.dark-mode .receipt-container {
+            background: #1A1F26;
+            border-color: #E8EAED;
+            color: #E8EAED;
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px dashed #333;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        body.dark-mode .receipt-header {
+            border-bottom-color: #E8EAED;
+        }
+
+        .receipt-header h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        body.dark-mode .receipt-header h1 {
+            color: #FF8A80;
+        }
+
+        .receipt-header p {
+            margin: 0.3rem 0;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        body.dark-mode .receipt-header p {
+            color: #E8EAED;
+        }
+
+        .receipt-divider {
+            border-bottom: 2px dashed #333;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+
+        body.dark-mode .receipt-divider {
+            border-bottom-color: #E8EAED;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .receipt-row.header {
+            font-weight: bold;
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.5rem;
+            transition: border-color 0.3s;
+        }
+
+        body.dark-mode .receipt-row.header {
+            border-bottom-color: #E8EAED;
+        }
+
+        .receipt-row.total {
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-top: 2px solid #333;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+            transition: border-color 0.3s;
+        }
+
+        body.dark-mode .receipt-row.total {
+            border-top-color: #E8EAED;
+        }
+
+        .receipt-items {
+            margin: 1rem 0;
+        }
+
+        .receipt-item {
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .item-name {
+            font-weight: bold;
+        }
+
+        .item-price {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .customer-info {
+            font-size: 0.85rem;
+            margin: 1rem 0;
+            line-height: 1.5;
+            transition: color 0.3s;
+        }
+
+        body.dark-mode .customer-info {
+            color: #E8EAED;
+        }
+
+        .customer-info strong {
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        body.dark-mode .receipt-footer {
+            color: #E8EAED;
+        }
+
+        .receipt-footer p {
+            margin: 0.3rem 0;
+        }
+
+        .print-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 1rem;
+            width: calc(100% - 2rem);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .print-btn {
+            background-color: #FF8A80;
+            color: #E8EAED;
+        }
+
+        .print-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        body.dark-mode .print-btn:hover {
+            background-color: #4DD0E1;
+        }
+
+        .download-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 1rem;
+            width: calc(100% - 2rem);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .download-btn {
+            background-color: #4DD0E1;
+            color: #0F1419;
+        }
+
+        .download-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        body.dark-mode .download-btn:hover {
+            background-color: #FF8A80;
+        }
+
+        .share-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 1rem;
+            width: calc(100% - 2rem);
+            transition: background-color 0.3s;
+        }
+
+        body.dark-mode .share-btn {
+            background-color: #1FAD4E;
+            color: #E8EAED;
+        }
+
+        .share-btn:hover {
+            background-color: #1FAD4E;
+        }
+
+        body.dark-mode .share-btn:hover {
+            background-color: #25D366;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .button-group button {
+            width: 100%;
+            margin: 0;
+        }
+
+        .order-number {
+            background: #fff9e6;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            margin: 1rem 0;
+            font-weight: bold;
+            color: var(--primary-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode .order-number {
+            background: #1A1F26;
+            color: #FF8A80;
+            border: 1px solid #2A2E35;
+        }
+
+        .note {
+            background: #ffe6e6;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+            color: #c0392b;
+            text-align: center;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode .note {
+            background: #2A3333;
+            color: #FF8A80;
+            border: 1px solid #3A4343;
+        }
+
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+
+            body.dark-mode {
+                background: white;
+                color: #000;
+            }
+
+            .navbar, .button-group, .order-number, .note, .page-title {
+                display: none;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .receipt-container {
+                max-width: 100%;
+                margin: 0;
+                padding: 1rem;
+                border: 1px solid #000;
+                background: white;
+                color: #000;
+            }
+
+            body.dark-mode .receipt-container {
+                background: white;
+                color: #000;
+                border-color: #000;
+            }
+
+            .receipt-header, .receipt-divider, .receipt-row.header, .receipt-row.total {
+                color: #000;
+                border-color: #000;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .receipt-container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+
+            .receipt-header h1 {
+                font-size: 1.2rem;
+            }
+
+            .receipt-row {
+                font-size: 0.85rem;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo Bite'ry.png" alt="Bite'ry Logo" class="logo-img">
+                <span class="logo-text">Bite'ry</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="shop.html">Toko</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="cart.html">🛒 Keranjang</a></li>
+                <li><button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Receipt -->
+    <div class="container">
+        <h1 class="page-title">✅ Pesanan Berhasil!</h1>
+
+        <div class="order-number" id="orderNumber">
+            <!-- Akan diisi dengan JavaScript -->
+        </div>
+
+        <div class="receipt-container" id="receiptContent">
+            <!-- Akan diisi dengan JavaScript -->
+        </div>
+
+        <div class="button-group">
+            <button class="print-btn" onclick="printReceipt()">🖨️ Cetak Struk</button>
+            <button class="download-btn" onclick="downloadReceipt()">📥 Download</button>
+        </div>
+
+        <button class="share-btn" onclick="shareViaWhatsApp()" style="width: calc(100% - 2rem);">
+            📱 Kirim ke WhatsApp Admin
+        </button>
+
+        <div class="note">
+            ⚠️ Setelah transfer, jangan lupa konfirmasi ke admin dengan screenshot bukti transfer!
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bite'ry. Semua Hak Cipta Dilindungi.</p>
+            <p>Hubungi Admin: <a href="https://wa.me/6285954093522">085954093522 (WhatsApp)</a></p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="theme.js"></script>
+    <script src="receipt.js"></script>
+</body>
+</html>

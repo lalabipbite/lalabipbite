@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Bite'ry</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo Bite'ry.png" alt="Bite'ry Logo" class="logo-img">
+                <span class="logo-text">Bite'ry</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="shop.html">Toko</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="cart.html">
+                    🛒 Keranjang <span class="cart-count">0</span>
+                </a></li>
+                <li><button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Checkout Page -->
+    <div class="container">
+        <h1 class="page-title">Checkout</h1>
+        
+        <div class="checkout-content">
+            <!-- Order Summary -->
+            <div class="checkout-section">
+                <h2>Ringkasan Pesanan</h2>
+                <div id="checkoutOrderItems" class="order-items">
+                    <!-- Akan diisi dengan JavaScript -->
+                </div>
+                <div class="order-total">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="checkoutSubtotal">Rp 0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Ongkos Kirim (Flat Rate):</span>
+                        <span>Rp 5.000</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Pembayaran:</span>
+                        <span id="checkoutTotal">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkout Form -->
+            <div class="checkout-section">
+                <h2>Data Pengiriman</h2>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="namaCustomer">Nama Lengkap *</label>
+                        <input type="text" id="namaCustomer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="alamatCustomer">Alamat Lengkap *</label>
+                        <textarea id="alamatCustomer" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="waCustomer">Nomor WhatsApp *</label>
+                        <input type="tel" id="waCustomer" placeholder="628..." required>
+                    </div>
+
+                    <h3 style="margin-top: 30px; margin-bottom: 15px;">Metode Pembayaran</h3>
+                    <div class="payment-info">
+                        <h4>Transfer Bank (Pilih salah satu rekening di bawah)</h4>
+                        
+                        <div class="bank-account">
+                            <strong>🏦 BRI</strong>
+                            <p>Nomor Rekening: 1234 5678 9012 345</p>
+                            <p>a.n Bite'ry</p>
+                        </div>
+
+                        <div class="bank-account">
+                            <strong>🏦 BCA</strong>
+                            <p>Nomor Rekening: 0987 6543 2100</p>
+                            <p>a.n Bite'ry</p>
+                        </div>
+
+                        <div class="bank-account">
+                            <strong>🏦 Mandiri</strong>
+                            <p>Nomor Rekening: 123 00 4567890</p>
+                            <p>a.n Bite'ry</p>
+                        </div>
+                    </div>
+
+                    <p class="payment-note">⚠️ Setelah transfer, silakan konfirmasi ke admin melalui WhatsApp dengan screenshot bukti transfer.</p>
+
+                    <button type="submit" class="order-btn">Pesan Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bite'ry. Semua Hak Cipta Dilindungi.</p>
+            <p>Hubungi Admin: <a href="https://wa.me/6285954093522">085954093522 (WhatsApp)</a></p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="cart.js"></script>
+    <script src="theme.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko - Bite'ry</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo Bite'ry.png" alt="Bite'ry Logo" class="logo-img">
+                <span class="logo-text">Bite'ry</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="shop.html" class="active">Toko</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="#" class="cart-link" onclick="goToCart(event)">
+                    🛒 Keranjang <span class="cart-count">0</span>
+                </a></li>
+                <li><button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Shop Page -->
+    <div class="container">
+        <h1 class="page-title">Toko</h1>
+        
+        <!-- Filter -->
+        <div class="filters-container">
+            <div class="filter-section">
+                <h3>Filter Kategori</h3>
+                <button class="filter-btn active" onclick="filterProducts('semua')">Semua</button>
+                <button class="filter-btn" onclick="filterProducts('makanan')">Makanan</button>
+                <button class="filter-btn" onclick="filterProducts('minuman')">Minuman</button>
+            </div>
+            
+            <div class="filter-section">
+                <h3>Filter UMKM</h3>
+                <button class="filter-btn active" onclick="filterByUMKM('semua')">Semua</button>
+                <button class="filter-btn" onclick="filterByUMKM('Lalaper')">Lalaper</button>
+                <button class="filter-btn" onclick="filterByUMKM('BipBipBite')">BipBipBite</button>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Akan diisi dengan JavaScript -->
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- Akan diisi dengan JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bite'ry. Semua Hak Cipta Dilindungi.</p>
+            <p>Hubungi Admin: <a href="https://wa.me/6285954093522">085954093522 (WhatsApp)</a></p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="cart.js"></script>
+    <script src="theme.js"></script>
+    <script src="shop.js"></script>
+</body>
+</html>

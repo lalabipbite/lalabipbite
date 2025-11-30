@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Bite'ry</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo Bite'ry.png" alt="Bite'ry Logo" class="logo-img">
+                <span class="logo-text">Bite'ry</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="shop.html">Toko</a></li>
+                <li><a href="about.html" class="active">Tentang Kami</a></li>
+                <li><a href="cart.html">
+                    🛒 Keranjang <span class="cart-count">0</span>
+                </a></li>
+                <li><button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- About Page -->
+    <div class="container">
+        <h1 class="page-title">Tentang Kami</h1>
+        
+        <div class="about-content">
+            <section class="about-section">
+                <h2>Selamat Datang di Bite'ry</h2>
+                <p>Website ini merupakan hasil kolaborasi dua UMKM lokal yang bergerak di bidang kuliner, yaitu Lalaper dan BipBipBite. Kami menghadirkan berbagai pilihan makanan dan minuman kekinian dalam satu tempat agar pelanggan dapat memesan dengan lebih mudah dan praktis. Komitmen kami adalah memberikan pengalaman berbelanja yang menyenangkan dengan produk berkualitas dan layanan terbaik.</p>
+            </section>
+
+            <section class="about-section">
+                <h2>UMKM Partner</h2>
+                <div class="umkm-cards">
+                    <div class="umkm-card">
+                        <div class="umkm-logo">
+                            <img src="images/lalaper.png" alt="Lalaper Logo">
+                        </div>
+                        <h3>Lalaper</h3>
+                        <p><strong>Spesialisasi:</strong> Makanan & Minuman</p>
+                        <ul>
+                            <li>Donat</li>
+                            <li>Sandwich</li>
+                            <li>Mie Bacokan</li>
+                            <li>Odeng</li>
+                            <li>Pie Buah</li>
+                            <li>Chicaca</li>
+                            <li>Thai Tea</li>
+                            <li>Green Tea</li>
+                        </ul>
+                        <p><strong>Instagram:</strong> <a href="https://instagram.com/lalaperr.id" target="_blank">@lalaperr.id</a></p>
+                    </div>
+
+                    <div class="umkm-card">
+                        <div class="umkm-logo">
+                            <img src="images/bipbipbite.png" alt="BipBipBite Logo">
+                        </div>
+                        <h3>BipBipBite</h3>
+                        <p><strong>Spesialisasi:</strong> Makanan Korea</p>
+                        <ul>
+                            <li>Bip Bap Lava</li>
+                            <li>Bip Bap Cheese Mayo</li>
+                            <li>Bip Bap Basic</li>
+                            <li>Lil Bip Bap</li>
+                            <li>Fried Dim Bite</li>
+                            <li>Mac We Bite</li>
+                            <li>Mac De Bite</li>
+                        </ul>
+                        <p><strong>Instagram:</strong> <a href="https://instagram.com/bipbipbite" target="_blank">@bipbipbite</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-section">
+                <h2>Hubungi Kami</h2>
+                <div class="contact-info">
+                    <p><strong>WhatsApp Admin:</strong> <a href="https://wa.me/6285954093522">085954093522</a></p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bite'ry. Semua Hak Cipta Dilindungi.</p>
+            <p>Hubungi Admin: <a href="https://wa.me/6285954093522">085954093522 (WhatsApp)</a></p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

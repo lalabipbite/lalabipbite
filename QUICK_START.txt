@@ -1,0 +1,80 @@
+## 🚀 QUICK START - Mulai Gunakan Sekarang!
+
+### Langkah Tercepat:
+
+1. **Buka Folder Project**
+   - Lokasi: `c:\Users\User\OneDrive\Documents\tes1\lala-bipbite-ecommerce`
+
+2. **Klik Kanan `index.html` → Open with Browser**
+   - Chrome / Firefox / Edge
+   - Website langsung muncul!
+
+3. **Mulai Belanja:**
+   - Klik "Belanja Sekarang"
+   - Pilih produk
+   - Klik "Lihat Detail" untuk info UMKM & Instagram
+   - "Tambah ke Keranjang"
+   - Lihat keranjang (cart icon)
+   - Checkout & transfer
+
+---
+
+### File-File Penting:
+
+| File | Fungsi |
+|------|--------|
+| `index.html` | 🏠 Halaman beranda |
+| `shop.html` | 🛍️ Halaman toko |
+| `cart.html` | 🛒 Halaman keranjang |
+| `checkout.html` | 💳 Halaman pembayaran |
+| `about.html` | ℹ️ Tentang kami |
+| `styles.css` | 🎨 Styling |
+| `data.js` | 📦 Data produk |
+
+---
+
+### Ubah Data:
+
+**Mau ubah produk?** → Edit `data.js`
+```javascript
+{
+    id: 1,
+    nama: "Produk Baru",
+    kategori: "makanan",
+    harga: 25000,
+    deskripsi: "Deskripsi produk...",
+    gambar: "🎪", // Ubah emoji
+    umkm: "Lalaper",
+    ...
+}
+```
+
+**Ubah nomor WhatsApp admin?** → Ganti di semua file HTML:
+- `index.html`
+- `about.html`
+- `checkout.html`
+
+Cari: `085954093522` → Ganti dengan nomor baru
+
+**Ubah info rekening?** → Edit di `checkout.html`:
+```html
+<div class="bank-account">
+    <strong>🏦 BRI</strong>
+    <p>Nomor Rekening: XXXX XXXX XXXX XXX</p>
+    <p>a.n Nama Penerima</p>
+</div>
+```
+
+---
+
+### Tips:
+
+✅ **Keranjang Persisten** - Otomatis tersimpan saat refresh
+✅ **Mobile Friendly** - Buka di HP juga ok
+✅ **Tidak perlu instalasi** - Langsung buka .html
+✅ **Gratis & Open Source** - Edit sesuka hati
+✅ **WhatsApp Integration** - Otomatis kirim ke admin
+
+---
+
+**Selamat berbelanja! 🎉**
